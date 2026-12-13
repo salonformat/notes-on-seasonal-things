@@ -135,23 +135,6 @@ export default function Journal() {
         </section>
 
         <div className="seasonal-spread">
-          {selectedRecipe && (
-            <article className={`seasonal-feature seasonal-feature-${homeSeason}`} aria-labelledby="seasonal-feature-title">
-              <div className="seasonal-feature-copy">
-                <p className="seasonal-feature-label">{seasonNote[homeSeason]}</p>
-                <h2 id="seasonal-feature-title">{homeSeason === 'winter' ? seasonNote.winterTitle : selectedRecipe.text[language].title}</h2>
-                <p>{homeSeason === 'winter' ? seasonNote.winterDescription : selectedRecipe.text[language].description}</p>
-                <div className="seasonal-feature-links">
-                  <a href={`/${selectedRecipe.slug}?lang=${language}`}>{t.toRecipe}<ArrowRight size={16} aria-hidden="true" /></a>
-                  <a href={cardHref(selectedRecipe.slug)}>{seasonNote.card}</a>
-                </div>
-              </div>
-              <div className="seasonal-feature-art">
-                <RecipeSketch dish={selectedRecipe.photo} label={selectedRecipe.text[language].title} />
-              </div>
-            </article>
-          )}
-
           <section className="ingredient-register seasonal-register" id="register" aria-labelledby="ingredient-title">
             <div className="register-composition">
               <div className="register-heading">
@@ -195,6 +178,23 @@ export default function Journal() {
               }}>{showIndex && !queryText ? seasonNote.fewer : t.all}<ArrowRight size={16} aria-hidden="true" /></button>
             </div>
           </section>
+
+          {selectedRecipe && (
+            <article className={`seasonal-feature seasonal-feature-${homeSeason}`} aria-labelledby="seasonal-feature-title">
+              <div className="seasonal-feature-copy">
+                <p className="seasonal-feature-label">{seasonNote[homeSeason]}</p>
+                <h2 id="seasonal-feature-title">{homeSeason === 'winter' ? seasonNote.winterTitle : selectedRecipe.text[language].title}</h2>
+                <p>{homeSeason === 'winter' ? seasonNote.winterDescription : selectedRecipe.text[language].description}</p>
+                <div className="seasonal-feature-links">
+                  <a href={`/${selectedRecipe.slug}?lang=${language}`}>{t.toRecipe}<ArrowRight size={16} aria-hidden="true" /></a>
+                  <a href={cardHref(selectedRecipe.slug)}>{seasonNote.card}</a>
+                </div>
+              </div>
+              <div className="seasonal-feature-art">
+                <RecipeSketch dish={selectedRecipe.photo} label={selectedRecipe.text[language].title} />
+              </div>
+            </article>
+          )}
         </div>
 
         <section className="seasonal-recipe-index" id="jahreszeiten" aria-labelledby="season-index-title">
