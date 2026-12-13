@@ -1,0 +1,595 @@
+.drawing {
+  display: block;
+  overflow: visible;
+  color: #3b2826;
+}
+.drawing path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.35;
+}
+.drawing .rough-line {
+  stroke-width: 0.72;
+  opacity: 0.65;
+  transform: translate(1px, -1px);
+}
+.drawing .chalk-fill {
+  fill: #f2cf6db5;
+}
+.drawing .red {
+  fill: #a23e35cc;
+}
+.drawing .orange {
+  fill: #ef7446cc;
+}
+.drawing .cream {
+  fill: #f7e6aacc;
+}
+.drawing .bacon {
+  fill: #d97b72cf;
+}
+.drawing .tomato {
+  fill: #d94b31e8;
+}
+.drawing-tomato .tomato-rim {
+  fill: #efdcaa;
+  stroke: #33251e;
+  stroke-width: 1.05;
+}
+.drawing-tomato .tomato-label {
+  fill: #f3df9d;
+  stroke: #33251e;
+  stroke-width: 0.9;
+}
+.drawing-tomato .tomato-mark {
+  fill: #e95a39;
+  stroke: #33251e;
+  stroke-width: 0.85;
+}
+.drawing-tomato .tomato-name {
+  fill: #33251e;
+  stroke: none;
+  font: 600 6px var(--josefin);
+  letter-spacing: 1px;
+}
+.drawing .wine {
+  fill: #263b31ed;
+}
+.drawing-wine .bottle-foil {
+  fill: #6d1733;
+  stroke: #2e1920;
+}
+.drawing-wine .bottle-lip {
+  fill: #4d1228;
+  stroke: #2e1920;
+  stroke-width: 1.05;
+}
+.drawing-wine .bottle-foil-line {
+  fill: none;
+  stroke: #b45b70;
+  stroke-width: 0.65;
+  opacity: 0.85;
+}
+.drawing-wine .bottle-label {
+  fill: #efdcaa;
+  stroke: #33251e;
+  stroke-width: 1.25;
+}
+.drawing-wine .bottle-name,
+.drawing-wine .bottle-year {
+  fill: #4d1228;
+  stroke: none;
+  font: 700 5.5px var(--josefin);
+  letter-spacing: 0.55px;
+}
+.drawing-wine .bottle-year {
+  font-size: 4.5px;
+  letter-spacing: 0.8px;
+}
+.drawing-wine .bottle-seal {
+  fill: #7b1837;
+  stroke-width: 0.7;
+}
+.drawing-wine .bottle-shine {
+  stroke: #d9e4c8;
+  stroke-width: 1;
+  opacity: 0.65;
+}
+.drawing .green {
+  stroke: #526944;
+  fill: #8aa16988;
+}
+.drawing .yellow {
+  fill: #ffd74e;
+  stroke: #f04c2c;
+}
+.drawing-pot {
+  color: #17274d;
+}
+.drawing-pot .chalk-fill {
+  fill: #235fc8e8;
+}
+.drawing-pot .pot-rim {
+  fill: #efdcaa;
+  stroke: #4a382a;
+}
+.drawing-pot .pot-handle {
+  fill: transparent;
+  stroke: #235fc8;
+  stroke-width: 1.75;
+  opacity: 1;
+}
+.drawing-pot .pot-hatching {
+  color: #17274d;
+  opacity: 0.34;
+}
+.drawing-pot .pot-hatching path {
+  stroke-width: 0.8;
+  stroke-dasharray: 5 1.5 2 1;
+}
+.drawing-pot .pot-hatching .cross-hatch {
+  opacity: 0.52;
+  stroke-width: 0.62;
+}
+
+.ingredient .drawing {
+  width: 88px;
+  height: 82px;
+  transform: rotate(-3deg);
+}
+.ingredient:nth-child(even) .drawing {
+  transform: rotate(4deg);
+}
+.ingredient:hover .drawing {
+  animation: pencil-wobble 0.5s ease-in-out infinite alternate;
+}
+.ingredient.picked .drawing {
+  animation: ingredient-tumble 0.72s cubic-bezier(0.5, -0.15, 0.75, 0.2) both;
+}
+.ingredient.picked {
+  z-index: 20;
+}
+.ingredient.i0 {
+  --drop-x: 0vw;
+  --drop-y: 17vw;
+}
+.ingredient.i1 {
+  --drop-x: -15vw;
+  --drop-y: 13vw;
+}
+.ingredient.i2 {
+  --drop-x: -14vw;
+  --drop-y: -7vw;
+}
+.ingredient.i3 {
+  --drop-x: 2vw;
+  --drop-y: -15vw;
+}
+.ingredient.i4 {
+  --drop-x: 16vw;
+  --drop-y: -7vw;
+}
+.ingredient.i5 {
+  --drop-x: 16vw;
+  --drop-y: 13vw;
+}
+.ingredient.i6 {
+  --drop-x: 9vw;
+  --drop-y: 18vw;
+}
+
+.pot > .drawing-pot {
+  position: absolute;
+  inset: -35%;
+  width: 170%;
+  height: 170%;
+  z-index: -1;
+}
+.cooking-visual > .drawing-pot {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.cooking-visual .meat {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+}
+.cooking-visual .pan-extra {
+  position: absolute;
+  z-index: 4;
+  width: 19%;
+  height: 19%;
+}
+.cooking-visual .pan-onion,
+.cooking-visual .pan-tomato {
+  left: 35%;
+  top: 34%;
+}
+.cooking-visual .pan-carrot,
+.cooking-visual .pan-flour {
+  right: 34%;
+  top: 38%;
+}
+.pending-ingredients {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: -8%;
+  display: flex;
+  transform: translateX(-50%);
+  border: 0;
+  padding: 0 0 1.6rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pending-ingredients small {
+  position: absolute;
+  left: 50%;
+  top: -1.1rem;
+  bottom: auto;
+  width: max-content;
+  color: #235fc8;
+  font: 700 0.55rem var(--josefin);
+  letter-spacing: 0.1em;
+  transform: translateX(-50%);
+}
+.resting-beef {
+  position: absolute;
+  z-index: 5;
+  left: 2%;
+  bottom: 7%;
+  width: 125px;
+  text-align: center;
+}
+.resting-beef .drawing {
+  width: 105px;
+  height: 90px;
+  margin: auto;
+  opacity: 0.7;
+  transform: rotate(-5deg);
+}
+.resting-beef small {
+  display: block;
+  color: var(--cream);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.wine-base {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 27%;
+  display: flex;
+  width: 48%;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+.wine-base .drawing {
+  width: 58px;
+  height: 58px;
+  margin: 0 -12px;
+  opacity: 0.78;
+  transform: rotate(-5deg) scale(0.82);
+}
+.wine-base .drawing:nth-child(even) {
+  transform: translateY(5px) rotate(6deg) scale(0.78);
+}
+.pending-ingredients .drawing {
+  width: 90px;
+  height: 90px;
+  margin: 0 -10px;
+  animation: pending-float 1.45s ease-in-out infinite alternate;
+}
+.pending-ingredients .drawing:nth-child(even) {
+  animation-delay: -0.7s;
+}
+.pending-beef .drawing {
+  width: 120px;
+  height: 120px;
+}
+.braise-illustrations,
+.garnish-illustrations {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.braise-illustrations .drawing {
+  width: 72px;
+  height: 72px;
+  margin: 0 -10px;
+  animation: pending-float 1.5s ease-in-out infinite alternate;
+}
+.braise-illustrations .drawing:nth-child(even) {
+  animation-delay: -0.75s;
+}
+.garnish-illustrations {
+  margin-bottom: 0.45rem;
+}
+.garnish-illustrations .drawing {
+  width: 52px;
+  height: 52px;
+  margin: 0 -7px;
+}
+@keyframes pending-float {
+  from {
+    transform: translateY(3px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+.cooking-visual .meat path {
+  stroke-width: 1.05;
+}
+.cooking-visual .m1 {
+  animation: meat-jump 0.85s infinite alternate ease-in-out;
+}
+.cooking-visual .m2 {
+  animation: meat-jump 0.85s -0.28s infinite alternate ease-in-out;
+}
+.cooking-visual .m3 {
+  animation: meat-jump 0.85s -0.55s infinite alternate ease-in-out;
+}
+.cooking-visual .flame-drawing {
+  position: absolute;
+  width: 29%;
+  height: 29%;
+  left: 35.5%;
+  bottom: -13%;
+  animation: flame-dance 0.42s infinite alternate ease-in-out;
+}
+.wine-stage .drawing-wine {
+  color: #f4d35e;
+}
+.wine-cocotte > .drawing-pot {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: #17274d;
+}
+
+.hero-sketches {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-sketches .drawing {
+  position: absolute;
+  width: 7vw;
+  height: 7vw;
+  opacity: 0.82;
+}
+.hero-sketches .hero-pot {
+  right: 2vw;
+  bottom: -5vw;
+  width: 40vw;
+  height: 40vw;
+  opacity: 0.92;
+  z-index: 0;
+}
+.hero-sketches .drawing:not(.hero-pot) {
+  z-index: 2;
+}
+.hero-carrot {
+  right: 12vw;
+  top: 12vh;
+  --hero-x: -9vw;
+  --hero-y: 31vh;
+  --hero-r: 72deg;
+  animation: hero-ingredient-drop 7.2s -1s infinite ease-in-out;
+}
+.hero-sketches .hero-beef {
+  right: 31vw;
+  top: 19vh;
+  width: 10vw;
+  height: 10vw;
+  color: #4d1228;
+  opacity: 0.95;
+  --hero-x: 8vw;
+  --hero-y: 29vh;
+  --hero-r: 105deg;
+  animation: hero-ingredient-drop 7.2s -2.2s infinite ease-in-out;
+}
+.hero-thyme {
+  right: 5vw;
+  top: 28vh;
+  --hero-x: -7vw;
+  --hero-y: 17vh;
+  --hero-r: 48deg;
+  animation: hero-ingredient-drop 7.2s -3.4s infinite ease-in-out;
+}
+.hero-mushroom {
+  right: 23vw;
+  top: 32vh;
+  --hero-x: 2vw;
+  --hero-y: 14vh;
+  --hero-r: -65deg;
+  animation: hero-ingredient-drop 7.2s -4.6s infinite ease-in-out;
+}
+.hero-onion {
+  right: 13vw;
+  top: 31vh;
+  --hero-x: -2vw;
+  --hero-y: 18vh;
+  --hero-r: 54deg;
+  animation: hero-ingredient-drop 7.2s -5.8s infinite ease-in-out;
+}
+.hero-wine {
+  right: 38vw;
+  top: 22vh;
+  width: 12vw !important;
+  height: 16vw !important;
+  transform: rotate(-11deg);
+  --hero-x: 11vw;
+  --hero-y: 14vh;
+  --hero-r: 68deg;
+  animation: hero-ingredient-drop 7.2s -6.8s infinite ease-in-out;
+}
+.hero-bacon {
+  right: 27vw;
+  top: 8vh;
+  width: 9vw !important;
+  height: 9vw !important;
+  color: #6e2e2d;
+  --hero-x: 5vw;
+  --hero-y: 36vh;
+  --hero-r: -82deg;
+  animation: hero-ingredient-drop 7.2s -0.3s infinite ease-in-out;
+}
+
+@keyframes pencil-wobble {
+  to {
+    transform: rotate(1deg) translateY(-3px) scale(1.04);
+  }
+}
+@keyframes ingredient-tumble {
+  70% {
+    opacity: 1;
+    transform: translate(var(--drop-x), var(--drop-y)) rotate(120deg)
+      scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drop-x), var(--drop-y)) rotate(170deg)
+      scale(0.12);
+  }
+}
+@keyframes group-drop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 20;
+  }
+  72% {
+    opacity: 1;
+    transform: translate(var(--drop-x), var(--drop-y)) rotate(105deg)
+      scale(0.42);
+    z-index: 20;
+  }
+  100% {
+    opacity: 0.16;
+    transform: translate(var(--drop-x), var(--drop-y)) rotate(155deg) scale(0.1);
+    z-index: 20;
+  }
+}
+@keyframes meat-jump {
+  to {
+    translate: 0 -5px;
+    rotate: 3deg;
+  }
+}
+@keyframes flame-dance {
+  to {
+    transform: scale(0.9, 1.09) rotate(2deg);
+    filter: saturate(1.35);
+  }
+}
+@keyframes hero-fall {
+  50% {
+    transform: translateY(18px) rotate(9deg);
+  }
+}
+@keyframes hero-ingredient-drop {
+  0%,
+  13% {
+    opacity: 0.96;
+    transform: translate(0, 0) rotate(-3deg) scale(1);
+  }
+  62% {
+    opacity: 0.96;
+    transform: translate(calc(var(--hero-x) * 0.35), calc(var(--hero-y) * 0.35))
+      rotate(calc(var(--hero-r) * 0.35)) scale(0.9);
+  }
+  82% {
+    opacity: 0.88;
+    transform: translate(var(--hero-x), var(--hero-y)) rotate(var(--hero-r))
+      scale(0.48);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--hero-x), var(--hero-y)) rotate(var(--hero-r))
+      scale(0.18);
+  }
+}
+
+@media (max-width: 760px) {
+  .ingredient.i0 {
+    --drop-y: 31vw;
+  }
+  .ingredient.i1 {
+    --drop-x: -28vw;
+    --drop-y: 24vw;
+  }
+  .ingredient.i2 {
+    --drop-x: -27vw;
+    --drop-y: -14vw;
+  }
+  .ingredient.i3 {
+    --drop-x: 4vw;
+    --drop-y: -29vw;
+  }
+  .ingredient.i4 {
+    --drop-x: 30vw;
+    --drop-y: -14vw;
+  }
+  .ingredient.i5 {
+    --drop-x: 30vw;
+    --drop-y: 24vw;
+  }
+  .ingredient.i6 {
+    --drop-x: 18vw;
+    --drop-y: 32vw;
+  }
+  .ingredient .drawing {
+    width: 62px;
+    height: 58px;
+  }
+  .hero-sketches .drawing {
+    width: 18vw;
+    height: 18vw;
+  }
+  .hero-sketches .hero-pot {
+    width: 92vw;
+    height: 92vw;
+    right: -36vw;
+    bottom: -5vw;
+  }
+  .hero-carrot {
+    right: 6vw;
+    top: 28vh;
+  }
+  .hero-sketches .hero-beef {
+    right: 24vw;
+    top: 43vh;
+    width: 22vw;
+    height: 22vw;
+  }
+  .hero-thyme {
+    right: 2vw;
+    top: 55vh;
+  }
+  .hero-mushroom {
+    right: 33vw;
+    top: 52vh;
+  }
+  .hero-onion {
+    right: 7vw;
+    top: 47vh;
+  }
+  .hero-wine {
+    right: 49vw;
+    top: 52vh;
+    width: 27vw !important;
+    height: 36vw !important;
+  }
+  .hero-bacon {
+    right: 38vw;
+    top: 34vh;
+    width: 21vw !important;
+    height: 21vw !important;
+  }
+}

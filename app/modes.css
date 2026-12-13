@@ -1,0 +1,77 @@
+.mode-switch {
+  position: absolute;
+  left: 7vw;
+  top: 68%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  z-index: 5;
+  max-width: 44vw;
+}
+.mode-switch button {
+  border: 1px solid var(--ink);
+  background: transparent;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.mode-switch button.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+.mode-switch .throw-all {
+  flex-basis: 100%;
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+.orbit.live .ingredient {
+  cursor: default;
+}
+.orbit.live .ingredient.picked {
+  animation: group-drop 0.72s both;
+}
+.orbit.live .i1.picked {
+  animation-delay: 0.04s;
+}
+.orbit.live .i2.picked {
+  animation-delay: 0.08s;
+}
+.orbit.live .i3.picked {
+  animation-delay: 0.12s;
+}
+.orbit.live .i4.picked {
+  animation-delay: 0.16s;
+}
+.orbit.live .i5.picked {
+  animation-delay: 0.2s;
+}
+.orbit.live .i6.picked {
+  animation-delay: 0.24s;
+}
+@keyframes group-drop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-18vw, 16vw) rotate(80deg) scale(0.22);
+  }
+  100% {
+    opacity: 0.18;
+    transform: translate(-18vw, 16vw) rotate(100deg) scale(0.1);
+  }
+}
+@media (max-width: 760px) {
+  .mode-switch {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: none;
+    margin-top: 2rem;
+  }
+}

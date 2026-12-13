@@ -1,0 +1,95 @@
+<section id="seasonal-chat-card" lang="de" aria-labelledby="seasonal-chat-title">
+  <article>
+    <div class="seasonal-chat-cover">
+      <header>
+        <p class="seasonal-chat-brand">Notes on Seasonal Things</p>
+        <h2 id="seasonal-chat-title">{{title}}</h2>
+        <p class="seasonal-chat-portions">{{portions}} · Frühling &amp; Sommer</p>
+      </header>
+      {{art}}
+    </div>
+    <div class="seasonal-chat-actions">
+      <details>
+        <summary>Rezept öffnen</summary>
+        <h3>Zutaten</h3>
+        <ul>{{ingredients}}</ul>
+        <h3>Zubereitung</h3>
+        <ol>{{steps}}</ol>
+      </details>
+      <button type="button" aria-pressed="false">Karte merken</button>
+    </div>
+    <p class="seasonal-chat-status" role="status"></p>
+  </article>
+</section>
+<style>
+  #seasonal-chat-card {color-scheme:light dark;color:light-dark(#20352a,#eef1e6);font: var(--font-size-base, 15px)/1.45 system-ui,sans-serif}
+  #seasonal-chat-card article {overflow:hidden;border:1px solid light-dark(#c5bdac,#4e6054);border-radius:14px;background:light-dark(#faf6e9,#22332a)}
+  #seasonal-chat-card .seasonal-chat-cover {display:grid;grid-template-columns:1.04fr 1fr;align-items:center;background:light-dark(#dce5e7,#293f42);padding:clamp(16px,4vw,27px);gap:10px}
+  #seasonal-chat-card h2 {margin:.3em 0;font:400 clamp(1.65rem,5vw,2.6rem)/1.02 Georgia,serif;text-wrap:balance;color:inherit}
+  #seasonal-chat-card .seasonal-chat-brand {margin:0;font:italic 400 1em Georgia,serif}
+  #seasonal-chat-card .seasonal-chat-portions {margin:.6em 0 0}
+  #seasonal-chat-card .seasonal-chat-cover img {display:block;width:100%;height:auto}
+  #seasonal-chat-card .seasonal-chat-actions {display:flex;align-items:flex-start;gap:.5rem 1rem;padding:13px clamp(16px,4vw,27px)}
+  #seasonal-chat-card details {flex:1;min-width:0}
+  #seasonal-chat-card h3 {margin:.75em 0 .3em;font:500 1.15em Georgia,serif;color:inherit}
+  #seasonal-chat-card ul,#seasonal-chat-card ol {padding-inline-start:1.2em;margin:.2em 0 .8em}
+  #seasonal-chat-card li {margin:.27em 0}
+  #seasonal-chat-card summary,#seasonal-chat-card button {font:500 1em system-ui,sans-serif;min-height:44px}
+  #seasonal-chat-card summary {padding-block:11px;box-sizing:border-box}
+  #seasonal-chat-card button {color:#20352a;background:#eee09a;border:1px solid #827647;border-radius:6px;padding:.45em .7em;white-space:nowrap}
+  #seasonal-chat-card button[aria-pressed=true] {background:#dce7ce;border-color:#637957}
+  #seasonal-chat-card .seasonal-chat-status {margin:0;padding:0 clamp(16px,4vw,27px) .75em}
+  #seasonal-chat-card .seasonal-chat-status:empty {display:none}
+  @media(max-width:450px) {
+    #seasonal-chat-card .seasonal-chat-cover {grid-template-columns:1fr}
+    #seasonal-chat-card .seasonal-chat-cover img {max-width:250px;justify-self:center}
+    #seasonal-chat-card .seasonal-chat-actions {display:grid;grid-template-columns:1fr}
+    #seasonal-chat-card button {grid-row:1;justify-self:start}
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('seasonal-chat-card');
+  const button = root.querySelector('button');
+  const status = root.querySelector('[role=status]');
+  const key = 'notes-on-seasonal-things:chat:spargelspaghetti';
+
+  function render(saved) {
+    button.setAttribute('aria-pressed', String(saved));
+    button.textContent = saved ? '✓ Karte gemerkt' : 'Karte merken';
+  }
+
+  function restore(state) {
+    if (typeof state?.privateContent?.saved === 'boolean') {
+      render(state.privateContent.saved);
+      return;
+    }
+    try { render(localStorage.getItem(key) === '1'); } catch { render(false); }
+  }
+
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', (event) => {
+    const state = event.detail?.globals?.widgetState;
+    if (state) restore(state);
+  });
+
+  button.addEventListener('click', async () => {
+    const previous = button.getAttribute('aria-pressed') === 'true';
+    const saved = !previous;
+    button.disabled = true;
+    try {
+      if (typeof window.openai?.setWidgetState === 'function') {
+        await window.openai.setWidgetState({ privateContent: { saved } });
+      } else {
+        localStorage.setItem(key, saved ? '1' : '0');
+      }
+      render(saved);
+      status.textContent = saved ? 'Die Karte ist in dieser Ansicht gemerkt.' : 'Die Karte ist nicht mehr gemerkt.';
+    } catch {
+      status.textContent = 'Die Karte konnte gerade nicht gespeichert werden.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>

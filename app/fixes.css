@@ -1,0 +1,4 @@
+.mode-switch{top:auto;bottom:11vh}.hero-art,.sprite{mix-blend-mode:normal}.hero:before{pointer-events:none}.ingredient .sprite{filter:contrast(1.05)}
+.fire,.fire.heat-0,.fire.heat-1,.fire.heat-2{background:#9fd6e8}.fire .light,.fire .control,.fire .sense-cue,.fire .knowledge{color:var(--ink)}.fire .sense-cue{border-color:var(--ink)}.fire .control{background:#f5cf58e8;border-color:var(--ink)}.fire .cooking-visual{border-radius:50%;transition:background .6s,box-shadow .6s}.fire.heat-0 .cooking-visual{background:radial-gradient(circle,#ffffff88 0%,transparent 66%)}.fire.heat-1 .cooking-visual{background:radial-gradient(circle,#f5cf58aa 0%,transparent 67%);box-shadow:0 0 90px #f5cf5855}.fire.heat-2 .cooking-visual{background:radial-gradient(circle,#f04b2566 0%,transparent 68%)}
+.aroma{background:#151515}
+@media(max-width:760px){.mode-switch{position:relative;bottom:auto;margin-top:2rem}}
